@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    container_name: node-web
+    environment:
+      - REDIS_HOST=redis
+    networks:
+      - redis-network
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    networks:
+      - redis-network
+    restart: unless-stopped
+
+networks:
+  redis-network:
+
+volumes:
+  redis-data:
